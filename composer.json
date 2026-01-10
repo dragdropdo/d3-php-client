@@ -1,0 +1,31 @@
+{
+  "name": "d3/d3-php-client",
+  "description": "Official PHP client library for the D3 Business API",
+  "type": "library",
+  "license": "ISC",
+  "authors": [
+    {
+      "name": "D3 Team"
+    }
+  ],
+  "require": {
+    "php": ">=7.4",
+    "guzzlehttp/guzzle": "^7.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^9.0",
+    "phpstan/phpstan": "^1.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "D3\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "D3\\Tests\\": "tests/"
+    }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
