@@ -123,6 +123,7 @@ class D3Client
             $fileKey = $uploadData['file_key'];
             $uploadId = $uploadData['upload_id'];
             $presignedUrls = $uploadData['presigned_urls'];
+            $objectName = $uploadData['object_name'] ?? null;
 
             if (count($presignedUrls) !== $actualParts) {
                 throw new D3UploadError(
@@ -193,6 +194,7 @@ class D3Client
                 $this->request('POST', '/v1/biz/complete-upload', [
                     'file_key' => $fileKey,
                     'upload_id' => $uploadId,
+                    'object_name' => $objectName,
                     'parts' => $uploadParts,
                 ]);
             } catch (D3ClientError $e) {
@@ -203,10 +205,12 @@ class D3Client
                 'file_key' => $fileKey,
                 'upload_id' => $uploadId,
                 'presigned_urls' => $presignedUrls,
+                'object_name' => $objectName,
                 // CamelCase aliases for compatibility
                 'fileKey' => $fileKey,
                 'uploadId' => $uploadId,
                 'presignedUrls' => $presignedUrls,
+                'objectName' => $objectName,
             ];
         } catch (D3ClientError | D3APIError $e) {
             throw $e;
