@@ -1,5 +1,5 @@
 {
-  "name": "d3/d3-php-client",
+  "name": "dragdropdo/sdk",
   "description": "Official PHP client library for the D3 Business API",
   "type": "library",
   "license": "ISC",

@@ -1,4 +1,4 @@
-# D3 PHP Client
+# DragDropDo PHP SDK
 
 Official PHP client library for the D3 Business API. This library provides a simple and elegant interface for developers to interact with D3's file processing services.
 
@@ -14,7 +14,7 @@ Official PHP client library for the D3 Business API. This library provides a sim
 ## Installation
 
 ```bash
-composer require d3/d3-php-client
+composer require dragdropdo/sdk
 ```
 
 ## Quick Start
@@ -24,12 +24,12 @@ composer require d3/d3-php-client
 
 require 'vendor/autoload.php';
 
-use D3\D3Client;
+use D3\Dragdropdo;
 use D3\Exceptions\D3APIError;
 use D3\Exceptions\D3ValidationError;
 
 // Initialize the client
-$client = new D3Client([
+$client = new Dragdropdo([
     'api_key' => 'your-api-key-here',
     'base_url' => 'https://api.d3.com', // Optional, defaults to https://api.d3.com
     'timeout' => 30000, // Optional, defaults to 30000ms
@@ -77,7 +77,7 @@ if ($supported['supported']) {
 
 ### Initialization
 
-#### `new D3Client(array $config)`
+#### `new Dragdropdo(array $config)`
 
 Create a new D3 client instance.
 
@@ -91,7 +91,7 @@ Create a new D3 client instance.
 **Example:**
 
 ```php
-$client = new D3Client([
+$client = new Dragdropdo([
     'api_key' => 'your-api-key',
     'base_url' => 'https://api.d3.com',
     'timeout' => 30000,
@@ -355,13 +355,13 @@ Here's a complete example showing the typical workflow:
 
 require 'vendor/autoload.php';
 
-use D3\D3Client;
+use D3\Dragdropdo;
 use D3\Exceptions\D3APIError;
 use D3\Exceptions\D3ValidationError;
 
 function processFile() {
     // Initialize client
-    $client = new D3Client([
+    $client = new Dragdropdo([
         'api_key' => getenv('D3_API_KEY'),
         'base_url' => 'https://api.d3.com',
     ]);

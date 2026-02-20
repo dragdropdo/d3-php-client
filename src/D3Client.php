@@ -12,12 +12,12 @@ use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Exception\RequestException;
 
 /**
- * D3 Business API Client
+ * Dragdropdo Business API Client
  *
- * A PHP client library for interacting with the D3 Business API.
+ * A PHP client library for interacting with the Dragdropdo Business API.
  * Provides methods for file uploads, operations, and status checking.
  */
-class D3Client
+class Dragdropdo
 {
     private string $apiKey;
     private string $baseUrl;
@@ -33,7 +33,7 @@ class D3Client
      *
      * @example
      * ```php
-     * $client = new D3Client([
+     * $client = new Dragdropdo([
      *     'api_key' => 'your-api-key',
      *     'base_url' => 'https://api-dev.dragdropdo.com',
      *     'timeout' => 30000

@@ -2,7 +2,7 @@
 
 namespace D3\Tests;
 
-use D3\D3Client;
+use D3\Dragdropdo;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -40,7 +40,7 @@ class D3ClientLiveTest extends TestCase
         $apiBase = getenv('D3_BASE_URL') ?: self::API_BASE;
 
         // Create client
-        $client = new D3Client([
+        $client = new Dragdropdo([
             'api_key' => self::$apiKey,
             'base_url' => $apiBase,
             'timeout' => 120000, // 120 seconds

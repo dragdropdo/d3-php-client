@@ -2,7 +2,7 @@
 
 namespace D3\Tests;
 
-use D3\D3Client;
+use D3\Dragdropdo;
 use D3\Exceptions\D3APIError;
 use D3\Exceptions\D3ValidationError;
 use D3\Exceptions\D3UploadError;
@@ -22,12 +22,12 @@ class D3ClientTest extends TestCase
         $this->expectException(D3ValidationError::class);
         $this->expectExceptionMessage('API key is required');
 
-        new D3Client([
+        new Dragdropdo([
             'api_key' => '',
         ]);
 
         // Test valid client
-        $client = new D3Client([
+        $client = new Dragdropdo([
             'api_key' => 'test-key',
             'base_url' => self::API_BASE,
         ]);
@@ -76,7 +76,7 @@ class D3ClientTest extends TestCase
         $mockClient = new Client(['handler' => $handlerStack]);
 
         // Create client with mocked HTTP client
-        $client = new D3Client([
+        $client = new Dragdropdo([
             'api_key' => 'test-key',
             'base_url' => self::API_BASE,
         ]);
@@ -167,7 +167,7 @@ class D3ClientTest extends TestCase
         $handlerStack = HandlerStack::create($mock);
         $mockClient = new Client(['handler' => $handlerStack]);
 
-        $client = new D3Client([
+        $client = new Dragdropdo([
             'api_key' => 'test-key',
             'base_url' => self::API_BASE,
         ]);
@@ -208,7 +208,7 @@ class D3ClientTest extends TestCase
         $handlerStack = HandlerStack::create($mock);
         $mockClient = new Client(['handler' => $handlerStack]);
 
-        $client = new D3Client([
+        $client = new Dragdropdo([
             'api_key' => 'test-key',
             'base_url' => self::API_BASE,
         ]);
@@ -240,7 +240,7 @@ class D3ClientTest extends TestCase
         $handlerStack = HandlerStack::create($mock);
         $mockClient = new Client(['handler' => $handlerStack]);
 
-        $client = new D3Client([
+        $client = new Dragdropdo([
             'api_key' => 'test-key',
             'base_url' => self::API_BASE,
         ]);
