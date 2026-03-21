@@ -112,7 +112,7 @@ class Dragdropdo
 
         try {
             // Step 1: Request presigned URLs
-            $uploadResponse = $this->request('POST', '/v1/biz/initiate-upload', [
+            $uploadResponse = $this->request('POST', '/api/v1/initiate-upload', [
                 'file_name' => $options['file_name'],
                 'size' => $fileSize,
                 'mime_type' => $detectedMimeType,
@@ -191,7 +191,7 @@ class Dragdropdo
 
             // Step 3: Complete the multipart upload
             try {
-                $this->request('POST', '/v1/biz/complete-upload', [
+                $this->request('POST', '/api/v1/complete-upload', [
                     'file_key' => $fileKey,
                     'upload_id' => $uploadId,
                     'object_name' => $objectName,
@@ -233,7 +233,7 @@ class Dragdropdo
         }
 
         try {
-            $response = $this->request('POST', '/v1/biz/supported-operation', [
+            $response = $this->request('POST', '/api/v1/supported-operation', [
                 'ext' => $options['ext'],
                 'action' => $options['action'] ?? null,
                 'parameters' => $options['parameters'] ?? null,
@@ -264,7 +264,7 @@ class Dragdropdo
         }
 
         try {
-            $response = $this->request('POST', '/v1/biz/do', [
+            $response = $this->request('POST', '/api/v1/do', [
                 'action' => $options['action'],
                 'file_keys' => $options['file_keys'],
                 'parameters' => $options['parameters'] ?? null,
@@ -403,7 +403,7 @@ class Dragdropdo
         }
 
         try {
-            $url = "/v1/biz/status/{$options['main_task_id']}";
+            $url = "/api/v1/status/{$options['main_task_id']}";
             if (!empty($options['file_task_id'])) {
                 $url .= "/{$options['file_task_id']}";
             }
@@ -412,9 +412,10 @@ class Dragdropdo
             $data = $response['data'];
             
             // Map snake_case to camelCase
+            $rawStatus = strtolower($data['operation_status'] ?? '');
             $result = [
-                'operation_status' => $data['operation_status'] ?? null,
-                'operationStatus' => $data['operation_status'] ?? null,
+                'operation_status' => $rawStatus,
+                'operationStatus' => $rawStatus,
                 'files_data' => [],
                 'filesData' => [],
             ];
@@ -424,7 +425,7 @@ class Dragdropdo
                 $fileData = [
                     'file_key' => $file['file_key'] ?? null,
                     'fileKey' => $file['file_key'] ?? null,
-                    'status' => $file['status'] ?? null,
+                    'status' => strtolower($file['status'] ?? ''),
                     'download_link' => $file['download_link'] ?? null,
                     'downloadLink' => $file['download_link'] ?? null,
                     'error_code' => $file['error_code'] ?? null,
